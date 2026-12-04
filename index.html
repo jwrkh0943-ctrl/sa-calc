@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-site="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOSI 2026 salary calculator &amp; ZATCA Phase 2 wave checker (Saudi Arabia)</title>
+<meta name="description" content="Saudi payroll and e-invoicing in one page: GOSI contributions for Saudi and non-Saudi staff in 2026 (21.5% old track, 23.5% new track from July 2026, SAR 45,000 cap) and a ZATCA Phase 2 integration-wave checker with the 25-wave table and penalty amounts. English and Arabic.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/sa-calc/">
+<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/sa-calc/">
+<link rel="alternate" hreflang="ar" href="https://jwrkh0943-ctrl.github.io/sa-calc/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/sa-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#0f5132">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GOSI &amp; Fatoora Lab">
+<meta property="og:title" content="GOSI 2026 calculator and ZATCA Phase 2 wave checker">
+<meta property="og:description" content="From July 2026 a Saudi employee on the new GOSI track costs 23.5% of contributory wage. Check your payroll and find your e-invoicing integration wave.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/sa-calc/">
+<meta property="og:locale" content="en_SA">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5132'/%3E%3Ctext x='32' y='45' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%EF%B7%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{--brand:#0f5132;--brand-dark:#0c4229;--brand-soft:#e7f2eb;--accent:#8a6a13;--accent-soft:#fbf3dd}
+  @media (prefers-color-scheme: dark){:root{--brand:#8fd3ab;--brand-dark:#6fbc8c;--brand-soft:#0f2118;--accent:#e0c274;--accent-soft:#292112}}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+  .badge b{color:var(--brand);font-weight:800}
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .stat-card .t{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .stat-card .v{font-size:24px;font-weight:820;letter-spacing:-.03em;margin-top:4px}
+  .stat-card .n{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .lang{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .lang:hover{border-color:var(--brand);color:var(--brand)}
+  [dir="rtl"] body{font-family:"Segoe UI",Tahoma,-apple-system,"Noto Naskh Arabic",sans-serif}
+  [dir="rtl"] .result-tbl th,[dir="rtl"] .result-tbl td{text-align:right}
+  [dir="rtl"] .result-tbl th.r,[dir="rtl"] .result-tbl td.r{text-align:left}
+  [dir="rtl"] .srctbl th,[dir="rtl"] .srctbl td{text-align:right}
+  [dir="rtl"] .srctbl th.r,[dir="rtl"] .srctbl td.r{text-align:left}
+  [dir="rtl"] .answer{border-left:1px solid var(--line);border-right:4px solid var(--accent)}
+  [dir="rtl"] .nav a{letter-spacing:0}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .wave-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:750;background:var(--brand-soft);color:var(--brand)}
+  .wave-pill.late{background:var(--warn-soft);color:var(--warn)}
+  .check-list{list-style:none;padding:0;margin:10px 0 0}
+  .check-list li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+  .check-list li:last-child{border-bottom:0}
+  #gosiNote,#zNote{display:block}
+  [dir="ltr"] h1 .hl{color:var(--brand)}
+  .check-list .box{width:16px;height:16px;border:1.5px solid var(--line-strong);border-radius:4px;flex:0 0 16px;margin-top:3px}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Saudi GOSI 2026 payroll calculator and ZATCA Phase 2 wave checker",
+  "url":"https://jwrkh0943-ctrl.github.io/sa-calc/",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any browser",
+  "inLanguage":["en","ar"],
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},
+  "description":"Calculates GOSI contributions for Saudi employees on the old track (21.5%) and the new track (23.5% from 1 July 2026, rising to 25.5% in 2028) and for non-Saudis (2% occupational hazards), with the SAR 45,000 contributory wage cap, and identifies the ZATCA Phase 2 e-invoicing integration wave and deadline from VAT-registered revenue for 2021 to 2025.",
+  "featureList":["GOSI old track: 11.75% employer + 9.75% employee","GOSI new track: 12.75% + 10.75% from 1 July 2026","Non-Saudi: 2% occupational hazards, employer only","Contributory wage cap SAR 45,000 per month (basic + housing)","ZATCA Phase 2 waves 1 to 25 with thresholds, tested years and dates","E-invoicing penalty scale by occurrence"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"GOSI & Fatoora Lab","item":"https://jwrkh0943-ctrl.github.io/sa-calc/"},
+    {"@type":"ListItem","position":2,"name":"GOSI and ZATCA calculator","item":"https://jwrkh0943-ctrl.github.io/sa-calc/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is the GOSI rate for a Saudi employee in 2026?","acceptedAnswer":{"@type":"Answer","text":"It depends on the first registration date. Anyone with a contribution period before 3 July 2024 stays on the existing track: 9.75% employee and 11.75% employer, 21.5% in total. Anyone first registered on or after 3 July 2024 with no earlier contributions is on the new track: the annuities rate rises by 0.5 percentage points on each side every July, so from 1 July 2026 to 30 June 2027 it is 10% each, giving 10.75% employee and 12.75% employer, 23.5% in total."}},
+    {"@type":"Question","name":"Where does the 11% in the new GOSI law come from?","acceptedAnswer":{"@type":"Answer","text":"Article 15 of the new Social Insurance Law sets the annuities branch at 22% of contributory wage, split equally. Royal Decree M/273 phases it in: 18% in the first year, then 19%, 20% and 21% at yearly intervals, reaching 22% after four years. That is 11% on each side from 1 July 2028, so the total contribution becomes 25.5% once SANED and occupational hazards are added."}},
+    {"@type":"Question","name":"What is the GOSI contributory wage?","acceptedAnswer":{"@type":"Answer","text":"Basic wage plus housing allowance, up to SAR 45,000 per month. Allowances that are not part of the contributory wage, such as transport, are excluded. Employer-provided housing is counted at two months of basic wage per year in GOSI guidance."}},
+    {"@type":"Question","name":"What does a non-Saudi employee pay to GOSI?","acceptedAnswer":{"@type":"Answer","text":"Nothing. A non-Saudi is enrolled only in the occupational hazards branch, at 2% of contributory wage, paid entirely by the employer. There is no annuities or SANED contribution."}},
+    {"@type":"Question","name":"Which ZATCA e-invoicing wave am I in?","acceptedAnswer":{"@type":"Answer","text":"Take your highest VAT-taxable revenue in the years each wave tests, then work down from the highest threshold. The first wave whose threshold you exceed, in a year that wave tests, is yours. Wave 25, announced on 24 July 2026, covers taxable revenue above SAR 187,500 in 2022, 2023, 2024 or 2025 and must be integrated by 1 February 2027."}},
+    {"@type":"Question","name":"What happens if I miss my integration date?","acceptedAnswer":{"@type":"Answer","text":"Failure to integrate all e-invoicing systems from the mandated date starts with a warning and a 30-day cure period, then SAR 10,000 on the second occurrence, rising through 15,000, 20,000, 30,000 and 40,000, with a ceiling of SAR 50,000 after the sixth. Other breaches such as not sharing invoices, not issuing them or missing the QR code carry lower amounts, mostly capped at SAR 40,000."}},
+    {"@type":"Question","name":"Does Phase 1 still apply if I am not in a Phase 2 wave yet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Phase 1, the generation phase, has applied to all VAT-registered taxpayers since 4 December 2021: you must issue and store compliant electronic invoices with the required fields and QR code. Phase 2 adds integration with the Fatoora platform and applies in waves."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#gosi" data-i18n="skip">Skip to the calculators</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="./"><span class="brand-mark">﷼</span><span class="full">GOSI &amp; Fatoora Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#gosi" data-i18n="navGosi">GOSI</a>
+      <a href="#zatca" data-i18n="navZatca">ZATCA</a>
+      <a href="#waves" data-i18n="navWaves">Waves</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <button class="lang" id="langBtn" type="button">العربية</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Saudi Arabia · checked 4 December 2026</span></span>
+    <h1 data-i18n="h1">Two changes every Saudi payroll must survive: <span class="hl">GOSI 2026</span> and <span class="hl">ZATCA Phase 2</span>.</h1>
+    <p class="lede" data-i18n="lede">The new GOSI track steps up to 23.5% from 1 July 2026, and Wave 25 of e-invoicing integration has a 1 February 2027 deadline. Check one payslip, or find the wave your VAT returns put you in.</p>
+    <div class="hero-meta">
+      <span data-i18n="meta1">✅ GOSI, ZATCA and Royal Decree M/273</span>
+      <span data-i18n="meta2">🔒 Runs in your browser — no payroll data sent</span>
+      <span data-i18n="meta3">🌐 English / العربية</span>
+    </div>
+    <div class="badge-row">
+      <span class="badge"><span data-i18n="b1">Saudi, new track</span> <b>23.5%</b></span>
+      <span class="badge"><span data-i18n="b2">Saudi, old track</span> <b>21.5%</b></span>
+      <span class="badge"><span data-i18n="b3">Non-Saudi</span> <b>2%</b></span>
+      <span class="badge"><span data-i18n="b4">Wage cap</span> <b>SAR 45,000</b></span>
+      <span class="badge"><span data-i18n="b5">Wave 25 deadline</span> <b data-i18n="b5v">1 Feb 2027</b></span>
+    </div>
+  </section>
+
+  <div class="answer" id="answer" aria-live="polite">
+    <div class="big"><small data-i18n="ansLabel">Total GOSI on this payslip</small><span id="ansTotal">—</span></div>
+    <div class="txt" id="ansText">Enter the wage to see the employee and employer share.</div>
+  </div>
+
+  <section class="section" id="gosi">
+    <h2 data-i18n="gosiH">GOSI calculator — 2026 rates</h2>
+    <p class="sub" data-i18n="gosiSub">Contributory wage is basic salary plus housing allowance, capped at SAR 45,000 per month. Other allowances are paid but not contributed on.</p>
+
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <h2 data-i18n="gosiInputs">The employee</h2>
+        <p class="calc-sub" data-i18n="gosiInputsSub">The registration date decides the track — not the start date with your current employer.</p>
+
+        <div class="field">
+          <label for="nat" data-i18n="natLabel">Nationality</label>
+          <div class="input-row"><select id="nat">
+            <option value="saudi" data-i18n="natSaudi">Saudi</option>
+            <option value="nonsaudi" data-i18n="natNon">Non-Saudi</option>
+          </select></div>
+        </div>
+
+        <div class="field">
+          <label for="track" data-i18n="trackLabel">GOSI track</label>
+          <div class="input-row"><select id="track">
+            <option value="old" data-i18n="trackOld">Contributed before 3 July 2024 — existing track</option>
+            <option value="new" data-i18n="trackNew">First registered on or after 3 July 2024 — new track</option>
+          </select></div>
+          <div class="field-note" data-i18n="trackNote">Anyone with a contribution period before 3 July 2024 stays on 9% annuities, even after changing jobs.</div>
+        </div>
+
+        <div class="field">
+          <label for="period" data-i18n="periodLabel">Payroll period</label>
+          <div class="input-row"><select id="period">
+            <option value="2025">1 Jul 2025 – 30 Jun 2026 — 9.5%</option>
+            <option value="2026" selected>1 Jul 2026 – 30 Jun 2027 — 10%</option>
+            <option value="2027">1 Jul 2027 – 30 Jun 2028 — 10.5%</option>
+            <option value="2028">From 1 Jul 2028 — 11%</option>
+          </select></div>
+          <div class="field-note" data-i18n="periodNote">New track only. The old track stays at 9% on each side.</div>
+        </div>
+
+        <div class="field">
+          <label for="basic" data-i18n="basicLabel">Basic salary</label>
+          <div class="input-row"><input id="basic" type="number" inputmode="numeric" min="0" step="100" value="8000"><span class="unit">SAR</span></div>
+        </div>
+
+        <div class="field">
+          <label for="housing" data-i18n="housingLabel">Housing allowance</label>
+          <div class="input-row"><input id="housing" type="number" inputmode="numeric" min="0" step="100" value="2000"><span class="unit">SAR</span></div>
+        </div>
+
+        <div class="field">
+          <label for="other" data-i18n="otherLabel">Other allowances <span class="hint" data-i18n="otherHint">transport, mobile — not contributory</span></label>
+          <div class="input-row"><input id="other" type="number" inputmode="numeric" min="0" step="100" value="500"><span class="unit">SAR</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyGosi" type="button" data-i18n="copyGosi">Copy the payslip</button>
+          <button class="btn btn-ghost" id="resetGosi" type="button" data-i18n="reset">Reset</button>
+        </div>
+        <p class="field-note" style="margin-top:10px" data-i18n="privacyNote">Nothing is uploaded. The figures stay in this tab.</p>
+      </div>
+
+      <div class="card result-card" id="gosiResult">
+        <div class="result-head">
+          <div class="rh-label" data-i18n="gosiHeadLabel">Monthly GOSI contribution</div>
+          <div class="rh-value" id="bigGosi">—</div>
+          <div class="rh-sub" id="bigGosiSub">—</div>
+          <span class="rh-pill" id="gosiPill">—</span>
+        </div>
+        <div class="result-body">
+          <ul class="kpis">
+            <li class="kpi"><dt data-i18n="kEmployee">Employee deduction</dt><dd id="kEmp">—</dd></li>
+            <li class="kpi"><dt data-i18n="kEmployer">Employer contribution</dt><dd id="kEr">—</dd></li>
+            <li class="kpi"><dt data-i18n="kCost">Total cost</dt><dd id="kCost">—</dd></li>
+          </ul>
+
+          <table class="result-tbl">
+            <thead><tr><th data-i18n="thBranch">Branch</th><th class="r" data-i18n="thEmployee">Employee</th><th class="r" data-i18n="thEmployer">Employer</th></tr></thead>
+            <tbody id="branchBody">
+              <tr><td colspan="3">—</td></tr>
+            </tbody>
+          </table>
+
+          <table class="result-tbl">
+            <thead><tr><th data-i18n="thPay">Payroll</th><th class="r" data-i18n="thAmount">Amount</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="rContrib">Contributory wage<small data-i18n="rContribNote">basic + housing, capped at 45,000</small></td><td class="r" id="rWage">—</td></tr>
+              <tr><td data-i18n="rGross">Gross pay<small data-i18n="rGrossNote">basic + housing + other allowances</small></td><td class="r" id="rGross">—</td></tr>
+              <tr><td data-i18n="rDeduct">Employee deduction</td><td class="r" id="rDeduct">—</td></tr>
+              <tr class="total"><td data-i18n="rNet">Net pay</td><td class="r" id="rNet">—</td></tr>
+              <tr><td data-i18n="rTotal">Employer cost<small data-i18n="rTotalNote">gross pay + employer contribution</small></td><td class="r" id="rTotal">—</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout" id="gosiNote">The schedule to 2028 appears here.</div>
+        </div>
+        <div class="result-foot"><span data-i18n="footGosi">Payroll period</span><span id="footPeriod">Jul 2026 – Jun 2027</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zatca">
+    <h2 data-i18n="zH">ZATCA Phase 2 — which integration wave are you in?</h2>
+    <p class="sub" data-i18n="zSub">Enter your VAT-taxable revenue for each year. The test uses the filed VAT returns, not your books, and one year above the threshold is enough.</p>
+
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <h2 data-i18n="zInputs">Your VAT revenue</h2>
+        <p class="calc-sub" data-i18n="zInputsSub">SAR per year. Leave a year blank if you were not registered or had no revenue.</p>
+
+        <label class="check" for="vatreg"><input id="vatreg" type="checkbox" checked><span><span data-i18n="vatReg">I am registered for VAT</span><small data-i18n="vatRegNote">Phase 2 applies only to VAT-registered businesses.</small></span></label>
+
+        <div class="two-col">
+          <div class="field"><label for="y2021">2021</label><div class="input-row"><input id="y2021" type="number" inputmode="numeric" min="0" step="10000"><span class="unit">SAR</span></div></div>
+          <div class="field"><label for="y2022">2022</label><div class="input-row"><input id="y2022" type="number" inputmode="numeric" min="0" step="10000"><span class="unit">SAR</span></div></div>
+          <div class="field"><label for="y2023">2023</label><div class="input-row"><input id="y2023" type="number" inputmode="numeric" min="0" step="10000"><span class="unit">SAR</span></div></div>
+          <div class="field"><label for="y2024">2024</label><div class="input-row"><input id="y2024" type="number" inputmode="numeric" min="0" step="10000"><span class="unit">SAR</span></div></div>
+          <div class="field"><label for="y2025">2025</label><div class="input-row"><input id="y2025" type="number" inputmode="numeric" min="0" step="10000"><span class="unit">SAR</span></div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyZ" type="button" data-i18n="copyZ">Copy the result</button>
+          <button class="btn btn-ghost" id="resetZ" type="button" data-i18n="reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="card result-card" id="zResult">
+        <div class="result-head">
+          <div class="rh-label" data-i18n="zHeadLabel">Your Phase 2 wave</div>
+          <div class="rh-value" id="bigWave">—</div>
+          <div class="rh-sub" id="bigWaveSub">—</div>
+          <span class="rh-pill" id="wavePill">—</span>
+        </div>
+        <div class="result-body">
+          <ul class="kpis">
+            <li class="kpi"><dt data-i18n="kThreshold">Threshold exceeded</dt><dd id="kWaveThr">—</dd></li>
+            <li class="kpi"><dt data-i18n="kDate">Integration date</dt><dd id="kWaveDate">—</dd></li>
+            <li class="kpi"><dt data-i18n="kDays">Time left</dt><dd id="kWaveDays">—</dd></li>
+          </ul>
+
+          <div class="callout" id="zNote">—</div>
+
+          <h3 style="font-size:14px;margin:18px 0 6px" data-i18n="checklistH">Ready for the integration phase</h3>
+          <ul class="check-list">
+            <li><span class="box"></span><span data-i18n="c1">A technical solution that generates compliant XML invoices and notes</span></li>
+            <li><span class="box"></span><span data-i18n="c2">Onboarding on the Fatoora platform and a cryptographic stamp (CSID)</span></li>
+            <li><span class="box"></span><span data-i18n="c3">Reporting or clearance calls working, with retries for outages</span></li>
+            <li><span class="box"></span><span data-i18n="c4">QR code, UUID and all mandatory fields on every invoice</span></li>
+            <li><span class="box"></span><span data-i18n="c5">Storage and retention rules in place; no deletion or amendment after issuance</span></li>
+            <li><span class="box"></span><span data-i18n="c6">A named owner for ZATCA notices and a 30-day cure plan</span></li>
+          </ul>
+        </div>
+        <div class="result-foot"><span data-i18n="footZ">Phase 2 · waves 1–25</span><span data-i18n="footZ2">ZATCA · 4 Dec 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="waves">
+    <div class="prose">
+      <h2 data-i18n="wavesH">The last six integration waves</h2>
+      <p data-i18n="wavesP">Wave 25 added 2025 revenue to the test for the first time, so a business that grew in 2025 can be caught even if it was below every earlier threshold.</p>
+      <div class="tbl-wrap">
+        <table class="srctbl">
+          <thead><tr><th data-i18n="thWave">Wave</th><th class="r" data-i18n="thThr">Taxable revenue above</th><th data-i18n="thYears">Years tested</th><th class="r" data-i18n="thDate">ZATCA date</th></tr></thead>
+          <tbody>
+            <tr><td>20</td><td class="r">SAR 1,500,000</td><td>2022, 2023</td><td class="r">31 Oct 2025</td></tr>
+            <tr><td>21</td><td class="r">SAR 1,250,000</td><td>2022, 2023, 2024</td><td class="r">30 Nov 2025</td></tr>
+            <tr><td>22</td><td class="r">SAR 1,000,000</td><td>2022, 2023, 2024</td><td class="r">31 Dec 2025</td></tr>
+            <tr><td>23</td><td class="r">SAR 750,000</td><td>2022, 2023, 2024</td><td class="r">31 Mar 2026</td></tr>
+            <tr><td>24</td><td class="r">SAR 375,000</td><td>2022, 2023, 2024</td><td class="r">30 Jun 2026</td></tr>
+            <tr><td><b>25</b></td><td class="r"><b>SAR 187,500</b></td><td>2022, 2023, 2024, 2025</td><td class="r"><b>1 Feb 2027</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" data-i18n="wavesNote">Waves 1–16 give a start date ("with effect from"); waves 17–25 give a deadline ("before" or "no later than"). Missing the date is what triggers the penalty scale.</p>
+
+      <h2 style="margin-top:32px" data-i18n="penH">What a missed date costs</h2>
+      <div class="tbl-wrap">
+        <table class="srctbl">
+          <thead><tr><th data-i18n="penViolation">Violation</th><th class="r" data-i18n="penFirst">First</th><th class="r" data-i18n="penSecond">2nd to 6th</th><th class="r" data-i18n="penCeil">Ceiling</th><th class="r" data-i18n="penCure">Cure period</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="pen1">Not integrating all e-invoicing systems by the mandated date</td><td class="r" data-i18n="warn">Warning</td><td class="r">10k → 40k</td><td class="r">SAR 50,000</td><td class="r" data-i18n="d30">30 days</td></tr>
+            <tr><td data-i18n="pen2">Not sharing invoices and notes with ZATCA in the required format</td><td class="r" data-i18n="warn2">Warning</td><td class="r">5k → 30k</td><td class="r">SAR 40,000</td><td class="r" data-i18n="d30b">30 days</td></tr>
+            <tr><td data-i18n="pen3">Not issuing invoices within the statutory periods</td><td class="r" data-i18n="warn3">Warning</td><td class="r">5k → 30k</td><td class="r">SAR 40,000</td><td class="r" data-i18n="d30c">30 days</td></tr>
+            <tr><td data-i18n="pen4">Missing the QR code on an invoice</td><td class="r" data-i18n="warn4">Warning</td><td class="r">1k → 30k</td><td class="r">SAR 40,000</td><td class="r" data-i18n="d60">60 days</td></tr>
+            <tr><td data-i18n="pen5">Not storing invoices in the required format and periods</td><td class="r" data-i18n="warn5">Warning</td><td class="r">1k → 30k</td><td class="r">SAR 40,000</td><td class="r" data-i18n="d60b">60 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" data-i18n="penNote">Amounts in SAR, per the May 2024 ZATCA guide to classifying VAT violations. A repeat more than 12 months after the previous decision starts again with a warning.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="prose">
+      <h2 data-i18n="faqH">Frequently asked</h2>
+      <div class="faq">
+        <details open><summary data-i18n="q1">Why do two Saudi employees with the same salary pay different GOSI?</summary><p data-i18n="a1">Because the track depends on whether the person had any contribution period before 3 July 2024, not on when they joined your company. Someone who contributed under the old law in 2010 stays at 9% annuities forever, even after moving employers.</p></details>
+        <details><summary data-i18n="q2">Is the 2% occupational hazards contribution capped too?</summary><p data-i18n="a2">Yes. It is calculated on the same contributory wage, so basic plus housing up to SAR 45,000 a month. For a non-Saudi employee it is the only branch that applies.</p></details>
+        <details><summary data-i18n="q3">Does SANED apply to everyone?</summary><p data-i18n="a3">No. SANED unemployment insurance applies to Saudi nationals only, at 0.75% each side. Non-Saudis are outside both SANED and annuities.</p></details>
+        <details><summary data-i18n="q4">My revenue was under SAR 187,500. Am I exempt from e-invoicing?</summary><p data-i18n="a4">You are outside Phase 2 for now, but Phase 1 still applies: compliant electronic invoices with the required fields and QR code. ZATCA has added a new wave roughly every quarter, and the threshold has fallen from SAR 3 billion to SAR 187,500.</p></details>
+        <details><summary data-i18n="q5">Do I use this year's revenue or the tested years?</summary><p data-i18n="a5">The tested years in the table. Wave 25 tests 2022 to 2025; earlier waves test only 2021, 2022, 2023 or 2024 depending on the wave. A high 2026 figure does not put you in a wave by itself.</p></details>
+        <details><summary data-i18n="q6">What if my revenue is above a threshold in a year the wave does not test?</summary><p data-i18n="a6">That wave does not catch you. The calculator skips it and keeps looking, which is why the result can be a later wave with a lower threshold even though your revenue is high.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="prose">
+      <h2 data-i18n="srcH">Sources</h2>
+      <ul class="bd-list">
+        <li><a href="https://www.gosi.gov.sa/" rel="noopener">GOSI</a> – contribution branches and rates, contributory wage and the SAR 45,000 cap.</li>
+        <li><a href="https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx" rel="noopener">ZATCA: E-invoicing roll-out phases</a> – Phase 1 from 4 December 2021, Phase 2 in waves.</li>
+        <li><a href="https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx" rel="noopener">ZATCA: Wave 25 announcement</a> – SAR 187,500 threshold, years 2022–2025, 1 February 2027.</li>
+        <li><a href="https://zatca.gov.sa/ar/E-Invoicing/Introduction/Guidelines/Documents/E-Invoice%20VAT.pdf" rel="noopener">ZATCA: classification of VAT violations (May 2024)</a> – e-invoicing penalty scale.</li>
+        <li>Social Insurance Law (Royal Decree M/273) – annuities at 22%, phased in from 18% to 22% over four years, 11% on each side.</li>
+      </ul>
+      <p class="small" data-i18n="srcNote">This is a calculator, not payroll or tax advice. Rates were checked on 4 December 2026; apply the rules to your registered contributory wage as GOSI holds it.</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark">﷼</span><span class="full">GOSI &amp; Fatoora Lab</span></a>
+        <p class="foot-note" data-i18n="footNote">Free payroll and e-invoicing calculators for Saudi businesses. Everything runs in your browser.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footMore">More</h3>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/ae-calc/">UAE corporate tax 9% vs SBR</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/">E-invoicing checkers (EU)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footInfo">Info</h3>
+        <ul><li><a href="privacy.html" data-i18n="footPrivacy">Privacy</a></li><li><a href="#sources" data-i18n="footSources">Sources</a></li></ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="footCopy">© 2026 GOSI &amp; Fatoora Lab · checked 4 December 2026 · not affiliated with GOSI or ZATCA.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var sar = new Intl.NumberFormat('en-US', {style:'currency', currency:'SAR', minimumFractionDigits:2, maximumFractionDigits:2});
+  var sar0 = new Intl.NumberFormat('en-US', {style:'currency', currency:'SAR', maximumFractionDigits:0});
+  function s(x){ return sar.format(x); }
+
+  var CAP = 45000;
+  var ANNUITY_NEW = {2025:9.5, 2026:10, 2027:10.5, 2028:11};
+  var PERIOD_LABEL = {2025:'1 Jul 2025 – 30 Jun 2026', 2026:'1 Jul 2026 – 30 Jun 2027', 2027:'1 Jul 2027 – 30 Jun 2028', 2028:'From 1 Jul 2028'};
+
+  var WAVES = [
+    {n:1, thr:3000000000, years:[2021], date:'2023-01-01'},
+    {n:2, thr:500000000, years:[2021], date:'2023-07-01'},
+    {n:3, thr:250000000, years:[2021,2022], date:'2023-10-01'},
+    {n:4, thr:150000000, years:[2021,2022], date:'2023-11-01'},
+    {n:5, thr:100000000, years:[2021,2022], date:'2023-12-01'},
+    {n:6, thr:70000000, years:[2021,2022], date:'2024-01-01'},
+    {n:7, thr:50000000, years:[2021,2022], date:'2024-02-01'},
+    {n:8, thr:40000000, years:[2021,2022], date:'2024-03-01'},
+    {n:9, thr:30000000, years:[2021,2022], date:'2024-06-01'},
+    {n:10, thr:25000000, years:[2022,2023], date:'2024-10-01'},
+    {n:11, thr:15000000, years:[2022,2023], date:'2024-11-01'},
+    {n:12, thr:10000000, years:[2022,2023], date:'2024-12-01'},
+    {n:13, thr:7000000, years:[2022,2023], date:'2025-01-01'},
+    {n:14, thr:5000000, years:[2022,2023], date:'2025-02-01'},
+    {n:15, thr:4000000, years:[2022,2023], date:'2025-03-01'},
+    {n:16, thr:3000000, years:[2022,2023], date:'2025-04-01'},
+    {n:17, thr:2500000, years:[2022,2023], date:'2025-07-31'},
+    {n:18, thr:2000000, years:[2022,2023], date:'2025-08-31'},
+    {n:19, thr:1750000, years:[2022,2023], date:'2025-09-30'},
+    {n:20, thr:1500000, years:[2022,2023], date:'2025-10-31'},
+    {n:21, thr:1250000, years:[2022,2023,2024], date:'2025-11-30'},
+    {n:22, thr:1000000, years:[2022,2023,2024], date:'2025-12-31'},
+    {n:23, thr:750000, years:[2022,2023,2024], date:'2026-03-31'},
+    {n:24, thr:375000, years:[2022,2023,2024], date:'2026-06-30'},
+    {n:25, thr:187500, years:[2022,2023,2024,2025], date:'2027-02-01'}
+  ];
+
+  var I18N = {
+    en: {},
+    ar: {
+      skip:'انتقل إلى الحاسبات', navGosi:'التأمينات', navZatca:'الفاتورة', navWaves:'الموجات', navFaq:'الأسئلة',
+      eyebrow:'المملكة العربية السعودية · تحقق في 4 ديسمبر 2026',
+      h1:'تغييران على كل كشف رواتب سعودي أن يمر بهما: <span class="hl">التأمينات 2026</span> و<span class="hl">المرحلة الثانية من الفاتورة</span>.',
+      lede:'ترتفع نسبة المسار الجديد للتأمينات إلى 23.5% من 1 يوليو 2026، والموجة 25 للربط لها مهلة في 1 فبراير 2027. تحقق من كشف راتب واحد، أو اعرف موجتك من إقرارات ضريبة القيمة المضافة.',
+      meta1:'✅ التأمينات والزكاة والجمارك والمرسوم الملكي م/273', meta2:'🔒 يعمل في المتصفح — لا تُرسل بيانات الرواتب', meta3:'🌐 الإنجليزية / العربية',
+      b1:'سعودي، المسار الجديد', b2:'سعودي، المسار القديم', b3:'غير سعودي', b4:'حد الأجر الخاضع', b5:'مهلة الموجة 25', b5v:'1 فبراير 2027',
+      ansLabel:'إجمالي التأمينات في هذا الكشف',
+      gosiH:'حاسبة التأمينات — نسب 2026',
+      gosiSub:'الأجر الخاضع للاشتراك هو الراتب الأساسي مضافاً إليه بدل السكن، بحد أقصى 45,000 ريال شهرياً. البدلات الأخرى تُدفع ولا يخضع عليها اشتراك.',
+      gosiInputs:'الموظف', gosiInputsSub:'تاريخ التسجيل يحدد المسار — لا تاريخ الالتحاق بصاحب العمل الحالي.',
+      natLabel:'الجنسية', natSaudi:'سعودي', natNon:'غير سعودي',
+      trackLabel:'مسار التأمينات', trackOld:'اشترك قبل 3 يوليو 2024 — المسار القائم', trackNew:'سُجل أول مرة في 3 يوليو 2024 أو بعده — المسار الجديد',
+      trackNote:'من له فترة اشتراك قبل 3 يوليو 2024 يبقى على 9% للمعاشات حتى لو غيّر صاحب العمل.',
+      periodLabel:'فترة الرواتب', periodNote:'للمسار الجديد فقط. المسار القديم يبقى 9% على كل طرف.',
+      basicLabel:'الراتب الأساسي', housingLabel:'بدل السكن', otherLabel:'بدلات أخرى', otherHint:'النقل والجوال — غير خاضعة',
+      copyGosi:'انسخ كشف الراتب', reset:'إعادة تعيين', privacyNote:'لا يُرسل شيء. الأرقام تبقى في هذا التبويب.',
+      gosiHeadLabel:'اشتراك التأمينات الشهري', kEmployee:'استقطاع الموظف', kEmployer:'مساهمة صاحب العمل', kCost:'التكلفة الإجمالية',
+      thBranch:'الفرع', thEmployee:'الموظف', thEmployer:'صاحب العمل',
+      thPay:'الرواتب', thAmount:'المبلغ', rContrib:'الأجر الخاضع', rContribNote:'الأساسي + السكن، بحد 45,000',
+      rGross:'إجمالي الأجر', rGrossNote:'الأساسي + السكن + البدلات', rDeduct:'استقطاع الموظف', rNet:'صافي الأجر',
+      rTotal:'تكلفة صاحب العمل', rTotalNote:'إجمالي الأجر + مساهمة صاحب العمل',
+      footGosi:'فترة الرواتب',
+      zH:'المرحلة الثانية من الفاتورة — في أي موجة ربط أنت؟',
+      zSub:'أدخل إيراداتك الخاضعة لضريبة القيمة المضافة لكل سنة. الاختبار يعتمد على الإقرارات المقدمة، وسنة واحدة فوق الحد تكفي.',
+      zInputs:'إيراداتك الخاضعة للضريبة', zInputsSub:'ريال لكل سنة. اترك السنة فارغة إذا لم تكن مسجلاً أو لم تكن لديك إيرادات.',
+      vatReg:'مسجل في ضريبة القيمة المضافة', vatRegNote:'المرحلة الثانية تخص المسجلين في الضريبة فقط.',
+      copyZ:'انسخ النتيجة', zHeadLabel:'موجتك في المرحلة الثانية', kThreshold:'الحد الذي تجاوزته', kDate:'تاريخ الربط', kDays:'الوقت المتبقي',
+      checklistH:'الاستعداد لمرحلة الربط',
+      c1:'حل تقني يصدر فواتير وإشعارات إلكترونية متوافقة بصيغة XML', c2:'التسجيل في منصة فاتورة وشهادة التوقيع الرقمي (CSID)',
+      c3:'عمل استدعاءات الإبلاغ أو الإخلاء مع إعادة المحاولة عند الانقطاع', c4:'رمز QR ومعرّف UUID وجميع الحقول الإلزامية في كل فاتورة',
+      c5:'قواعد الحفظ والاحتفاظ، وعدم الحذف أو التعديل بعد الإصدار', c6:'مسؤول محدد لإشعارات الهيئة وخطة تصحيح خلال 30 يوماً',
+      footZ:'المرحلة الثانية · الموجات 1–25', footZ2:'هيئة الزكاة والضريبة والجمارك · 4 ديسمبر 2026',
+      wavesH:'آخر ست موجات للربط', wavesP:'أضافت الموجة 25 إيرادات 2025 إلى الاختبار لأول مرة، فقد تدخل منشأة نمت في 2025 حتى لو كانت تحت كل الحدود السابقة.',
+      thWave:'الموجة', thThr:'الإيرادات الخاضعة أعلى من', thYears:'السنوات المختبرة', thDate:'تاريخ الهيئة',
+      wavesNote:'الموجات 1–16 تحدد تاريخ بدء، والموجات 17–25 تحدد مهلة. تجاوز المهلة هو ما يفعّل جدول الغرامات.',
+      penH:'تكلفة تجاوز المهلة', penViolation:'المخالفة', penFirst:'أول مرة', penSecond:'من الثانية إلى السادسة', penCeil:'الحد الأقصى', penCure:'مهلة التصحيح',
+      pen1:'عدم ربط كل أنظمة الفوترة الإلكترونية بالتاريخ المحدد', pen2:'عدم مشاركة الفواتير مع الهيئة بالصيغة والمدد المطلوبة',
+      pen3:'عدم إصدار الفواتير خلال المدد النظامية', pen4:'عدم إدراج رمز QR في الفاتورة', pen5:'عدم حفظ الفواتير بالصيغة والمدد المطلوبة',
+      warn:'تنبيه', warn2:'تنبيه', warn3:'تنبيه', warn4:'تنبيه', warn5:'تنبيه', d30:'30 يوماً', d30b:'30 يوماً', d30c:'30 يوماً', d60:'60 يوماً', d60b:'60 يوماً',
+      penNote:'المبالغ بالريال وفق دليل تصنيف مخالفات ضريبة القيمة المضافة (مايو 2024). التكرار بعد أكثر من 12 شهراً يبدأ بتنبيه من جديد.',
+      faqH:'الأسئلة الشائعة',
+      q1:'لماذا يدفع موظفان سعوديان بالراتب نفسه تأمينات مختلفة؟', a1:'لأن المسار يعتمد على وجود فترة اشتراك قبل 3 يوليو 2024، لا على تاريخ الالتحاق بشركتك. من اشترك قبل ذلك يبقى على 9% للمعاشات.',
+      q2:'هل مساهمة الأخطار المهنية 2% محدودة بالحد أيضاً؟', a2:'نعم، تُحسب على الأجر الخاضع نفسه: الأساسي والسكن بحد 45,000 ريال شهرياً. وهي الفرع الوحيد لغير السعودي.',
+      q3:'هل يشمل ساند الجميع؟', a3:'لا. تأمين التعطل عن العمل (ساند) للسعوديين فقط بنسبة 0.75% على كل طرف.',
+      q4:'إيراداتي أقل من 187,500 ريال. هل أنا معفى؟', a4:'أنت خارج المرحلة الثانية حالياً، لكن المرحلة الأولى سارية: فاتورة إلكترونية متوافقة بحقولها ورمز QR. وتضيف الهيئة موجة كل نحو ثلاثة أشهر.',
+      q5:'هل أستخدم إيرادات هذه السنة أم السنوات المختبرة؟', a5:'السنوات المختبرة في الجدول. الموجة 25 تختبر 2022 إلى 2025، والموجات الأقدم تختبر سنوات أخرى. ارتفاع 2026 وحده لا يضعك في موجة.',
+      q6:'ماذا لو تجاوزت الحد في سنة لا تختبرها الموجة؟', a6:'لا تلتقطك تلك الموجة. تتجاوزها الحاسبة وتواصل البحث، لذلك قد تكون النتيجة موجة لاحقة بحد أدنى.',
+      srcH:'المصادر', srcNote:'هذه حاسبة وليست استشارة رواتب أو ضرائب. تم التحقق من النسب في 4 ديسمبر 2026؛ طبّق القواعد على أجرك الخاضع المسجل لدى التأمينات.',
+      footNote:'حاسبات مجانية للرواتب والفوترة الإلكترونية للمنشآت السعودية. كل شيء يعمل في متصفحك.',
+      footMore:'المزيد', footInfo:'معلومات', footPrivacy:'الخصوصية', footSources:'المصادر',
+      footCopy:'© 2026 مختبر التأمينات والفاتورة · تحقق في 4 ديسمبر 2026 · غير تابع للتأمينات أو الهيئة.'
+    }
+  };
+  var AR_DYNAMIC = {
+    waveOf:'الموجة {n}', notYet:'لم تدخل موجة بعد', noVat:'غير مسجل في الضريبة',
+    daysLeft:'{d} يوماً متبقياً', passed:'انتهت المهلة بـ {d} يوماً', dueToday:'المهلة اليوم',
+    thr:'{v} ريال', date:'{d}',
+    dateNote:'أعلنت الهيئة الموجة {n} في 24 يوليو 2026 لمن تجاوزت إيراداتهم 187,500 ريال في 2022 أو 2023 أو 2024 أو 2025.',
+    latePill:'متأخرة', openPill:'قائمة', nonePill:'المرحلة الأولى فقط',
+    contrib:'الأجر الخاضع للاشتراك محدود بـ 45,000 ريال. الجزء الأعلى من الأجر معفى من الاشتراك.',
+    schedule:'جدول المسار الجديد: 9.5% من يوليو 2025، و10% من يوليو 2026، و10.5% من يوليو 2027، و11% من يوليو 2028 على كل طرف.',
+    employee:'استقطاع الموظف', employer:'مساهمة صاحب العمل', total:'الإجمالي'
+  };
+  var EN_DYNAMIC = {
+    waveOf:'Wave {n}', notYet:'Not in a wave yet', noVat:'Not VAT registered',
+    daysLeft:'{d} days left', passed:'Deadline passed {d} days ago', dueToday:'Due today',
+    thr:'SAR {v}', date:'{d}',
+    dateNote:'ZATCA announced Wave {n} on 24 July 2026 for taxable revenue above SAR 187,500 in 2022, 2023, 2024 or 2025.',
+    latePill:'Deadline passed', openPill:'Upcoming', nonePill:'Phase 1 only',
+    contrib:'Contributory wage is capped at SAR 45,000; the excess is not contributed on.',
+    schedule:'New-track schedule: 9.5% from July 2025, 10% from July 2026, 10.5% from July 2027, 11% from July 2028 on each side.',
+    employee:'Employee deduction', employer:'Employer contribution', total:'Total'
+  };
+
+  var LANG = 'en';
+  var EN_ORIG = {};
+  var BRANCH = {
+    en: {annuity:'Annuities', sana:'SANED', hazard:'Occupational hazards'},
+    ar: {annuity:'المعاشات', sana:'ساند (التعطل عن العمل)', hazard:'الأخطار المهنية'}
+  };
+  function branchName(k){ return BRANCH[LANG][k]; }
+
+  function t(key){
+    var dict = LANG === 'ar' ? I18N.ar : I18N.en;
+    return dict[key] || key;
+  }
+  function d(key, vars){
+    var dict = LANG === 'ar' ? AR_DYNAMIC : EN_DYNAMIC;
+    var str = dict[key] || key;
+    Object.keys(vars || {}).forEach(function(k){ str = str.replace('{' + k + '}', vars[k]); });
+    return str;
+  }
+
+  function computeGosi(o){
+    var wage = Math.min(CAP, o.basic + o.housing);
+    var gross = o.basic + o.housing + o.other;
+    if (o.nat === 'nonsaudi'){
+      return {wage:wage, gross:gross, emp:0, er:wage*0.02, empPct:0, erPct:2,
+        branches:[{name: branchName('hazard'), emp:0, er:wage*0.02}],
+        net: gross, cost: gross + wage*0.02, annuity:0, sana:0};
+    }
+    var annuity = o.track === 'old' ? 9 : (ANNUITY_NEW[o.period] || 10);
+    var sana = 0.75, hazard = 2;
+    var emp = wage * (annuity + sana) / 100;
+    var er = wage * (annuity + sana + hazard) / 100;
+    return {
+      wage:wage, gross:gross, emp:emp, er:er,
+      empPct: annuity + sana, erPct: annuity + sana + hazard,
+      branches:[
+        {name: branchName('annuity'), emp: wage*annuity/100, er: wage*annuity/100},
+        {name: branchName('sana'), emp: wage*sana/100, er: wage*sana/100},
+        {name: branchName('hazard'), emp: 0, er: wage*hazard/100}
+      ],
+      net: gross - emp, cost: gross + er, annuity: annuity, sana: sana
+    };
+  }
+
+  function currentLang(){
+    return new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en';
+  }
+
+  function renderGosi(){
+    var o = {nat:$('nat').value, track:$('track').value, period:+$('period').value,
+             basic:+$('basic').value||0, housing:+$('housing').value||0, other:+$('other').value||0};
+    var c = computeGosi(o);
+    var total = c.emp + c.er;
+    $('ansTotal').textContent = s(total) + ' / ' + (LANG==='ar'?'شهر':'month');
+    var trackText = o.nat === 'nonsaudi' ? (LANG==='ar'?'غير سعودي — أخطار مهنية فقط':'Non-Saudi — occupational hazards only')
+      : (o.track === 'old' ? (LANG==='ar'?'المسار القديم':'Existing track') : (LANG==='ar'?'المسار الجديد':'New track'));
+    $('ansText').innerHTML = (LANG==='ar'
+      ? '<b>' + s(c.emp) + '</b> تُستقطع من الموظف و<b>' + s(c.er) + '</b> على صاحب العمل — '
+      : '<b>' + s(c.emp) + '</b> is deducted from the employee and <b>' + s(c.er) + '</b> is paid by the employer — ')
+      + trackText.charAt(0).toLowerCase() + trackText.slice(1) + ' — ' + c.empPct.toFixed(2) + '% / ' + c.erPct.toFixed(2) + '%';
+
+    $('bigGosi').textContent = s(total);
+    $('bigGosiSub').textContent = (LANG==='ar'?'الموظف ':'Employee ') + s(c.emp) + ' + ' + (LANG==='ar'?'صاحب العمل ':'employer ') + s(c.er);
+    $('gosiPill').textContent = trackText + ' · ' + (o.nat==='nonsaudi' ? '2%' : (o.track==='old' ? '21.5%' : (c.empPct + c.erPct).toFixed(1) + '%'));
+
+    $('kEmp').textContent = s(c.emp);
+    $('kEr').textContent = s(c.er);
+    $('kCost').textContent = s(c.cost);
+
+    var rows = c.branches.map(function(b){
+      return '<tr><td>' + b.name + '</td><td class="r">' + (b.emp ? s(b.emp) : '—') + '</td><td class="r">' + s(b.er) + '</td></tr>';
+    }).join('');
+    $('branchBody').innerHTML = rows;
+
+    $('rWage').textContent = s(c.wage);
+    $('rGross').textContent = s(c.gross);
+    $('rDeduct').textContent = '−' + s(c.emp);
+    $('rNet').textContent = s(c.net);
+    $('rTotal').textContent = s(c.cost);
+    $('gosiNote').textContent = (o.basic + o.housing > CAP ? d('contrib') + ' ' : '') + d('schedule');
+    $('footPeriod').textContent = o.nat === 'nonsaudi' ? (LANG==='ar'?'2% أخطار مهنية':'2% occupational hazards') : PERIOD_LABEL[o.period];
+  }
+
+  function pickWave(rev){
+    var sorted = WAVES.slice().sort(function(a,b){ return b.thr - a.thr; });
+    for (var i = 0; i < sorted.length; i++){
+      var w = sorted[i];
+      var hit = w.years.some(function(y){ return rev[y] !== null && rev[y] !== undefined && rev[y] > w.thr; });
+      if (hit) return w;
+    }
+    return null;
+  }
+
+  function renderZatca(){
+    var reg = $('vatreg').checked;
+    var rev = {};
+    [2021,2022,2023,2024,2025].forEach(function(y){
+      var v = $('y' + y).value;
+      rev[y] = v === '' ? null : Math.max(0, +v);
+    });
+    var maxYear = null, maxVal = 0;
+    Object.keys(rev).forEach(function(y){ if (rev[y] !== null && rev[y] > maxVal){ maxVal = rev[y]; maxYear = +y; } });
+
+    var wave = (reg && maxYear !== null) ? pickWave(rev) : null;
+
+    var today = new Date();
+    var q = new URLSearchParams(location.search).get('today');
+    if (q) today = new Date(q + 'T00:00:00');
+
+    if (!reg){
+      $('bigWave').textContent = d('noVat');
+      $('bigWaveSub').textContent = LANG==='ar' ? 'المرحلة الأولى سارية على المسجلين فقط' : 'Phase 1 applies to VAT-registered businesses';
+      $('wavePill').textContent = d('nonePill');
+      $('wavePill').className = 'rh-pill';
+      $('kWaveThr').textContent = '—'; $('kWaveDate').textContent = '—'; $('kWaveDays').textContent = '—';
+      $('zNote').textContent = LANG==='ar' ? 'سجل في ضريبة القيمة المضافة أولاً، ثم أعد الاختبار.' : 'Register for VAT first, then run the check again.';
+      return;
+    }
+    if (!wave){
+      $('bigWave').textContent = d('notYet');
+      $('bigWaveSub').textContent = LANG==='ar' ? 'لا تتجاوز أي حد في السنوات المختبرة' : 'You do not exceed any threshold in a tested year';
+      $('wavePill').textContent = d('nonePill');
+      $('wavePill').className = 'rh-pill';
+      $('kWaveThr').textContent = '—'; $('kWaveDate').textContent = '—'; $('kWaveDays').textContent = '—';
+      $('zNote').textContent = LANG==='ar'
+        ? 'المرحلة الأولى (إصدار فاتورة إلكترونية متوافقة مع رمز QR) سارية منذ 4 ديسمبر 2021. تعيد الهيئة الاختبار في كل موجة جديدة.'
+        : 'Phase 1 — compliant e-invoices with the required fields and QR code — has applied since 4 December 2021. ZATCA re-tests the population with each new wave.';
+      return;
+    }
+
+    var date = new Date(wave.date + 'T00:00:00');
+    var diff = Math.ceil((date - today) / 86400000);
+    $('bigWave').textContent = d('waveOf', {n:wave.n});
+    $('bigWaveSub').textContent = (LANG==='ar'?'الإيرادات الخاضعة أعلى من ':'Taxable revenue above ') + s(wave.thr);
+    $('wavePill').textContent = diff < 0 ? d('latePill') : d('openPill');
+    $('wavePill').className = 'rh-pill' + (diff < 0 ? ' is-late' : '');
+    $('kWaveThr').textContent = s(wave.thr);
+    $('kWaveDate').textContent = wave.date;
+    $('kWaveDays').textContent = diff === 0 ? d('dueToday') : (diff > 0 ? d('daysLeft', {d:diff}) : d('passed', {d:Math.abs(diff)}));
+    $('kWaveDays').className = diff < 0 ? 'neg' : 'pos';
+    $('zNote').textContent = wave.n === 25
+      ? (LANG==='ar' ? 'أعلنت الهيئة الموجة 25 في 24 يوليو 2026 لمن تجاوزت إيراداتهم الخاضعة 187,500 ريال في 2022 أو 2023 أو 2024 أو 2025، والربط قبل 1 فبراير 2027.'
+                     : 'ZATCA announced Wave 25 on 24 July 2026 for taxable revenue above SAR 187,500 in 2022, 2023, 2024 or 2025, to be integrated before 1 February 2027.')
+      : (LANG==='ar' ? 'تأكد من إشعار الهيئة: فهي تُبلغ المنشآت قبل تاريخ الربط بستة أشهر على الأقل.'
+                     : 'Confirm with the ZATCA notice: it notifies each business at least six months before the integration date.');
+  }
+
+  function applyLang(lang){
+    LANG = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (!(k in EN_ORIG)) EN_ORIG[k] = el.innerHTML;
+      var dict = lang === 'ar' ? I18N.ar : null;
+      if (lang === 'ar' && dict[k]) el.innerHTML = dict[k];
+      else el.innerHTML = EN_ORIG[k];
+    });
+    var btn = $('langBtn');
+    btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+    document.title = lang === 'ar'
+      ? 'حاسبة التأمينات 2026 والتحقق من موجة الفاتورة الإلكترونية (السعودية)'
+      : 'GOSI 2026 salary calculator & ZATCA Phase 2 wave checker (Saudi Arabia)';
+    renderGosi();
+    renderZatca();
+  }
+
+  ['nat','track','period','basic','housing','other'].forEach(function(id){
+    $(id).addEventListener('input', renderGosi);
+    $(id).addEventListener('change', function(){ renderGosi(); });
+  });
+  ['vatreg','y2021','y2022','y2023','y2024','y2025'].forEach(function(id){
+    $(id).addEventListener('input', renderZatca);
+    $(id).addEventListener('change', renderZatca);
+  });
+
+  $('resetGosi').addEventListener('click', function(){
+    $('nat').value = 'saudi'; $('track').value = 'old'; $('period').value = '2026';
+    $('basic').value = 8000; $('housing').value = 2000; $('other').value = 500;
+    renderGosi();
+  });
+  $('resetZ').addEventListener('click', function(){
+    $('vatreg').checked = true;
+    ['y2021','y2022','y2023','y2024','y2025'].forEach(function(id){ $(id).value = ''; });
+    renderZatca();
+  });
+
+  $('langBtn').addEventListener('click', function(){
+    var next = LANG === 'ar' ? 'en' : 'ar';
+    var url = new URL(location.href);
+    if (next === 'ar') url.searchParams.set('lang', 'ar'); else url.searchParams.delete('lang');
+    history.replaceState(null, '', url.toString());
+    applyLang(next);
+  });
+
+  $('copyGosi').addEventListener('click', function(){
+    var o = {nat:$('nat').value, track:$('track').value, period:+$('period').value,
+             basic:+$('basic').value||0, housing:+$('housing').value||0, other:+$('other').value||0};
+    var c = computeGosi(o);
+    var lines = [
+      'GOSI 2026 — ' + PERIOD_LABEL[o.period],
+      'Basic ' + s(o.basic) + ' · housing ' + s(o.housing) + ' · other ' + s(o.other),
+      'Contributory wage ' + s(c.wage),
+      'Employee ' + s(c.emp) + ' (' + c.empPct.toFixed(2) + '%)',
+      'Employer ' + s(c.er) + ' (' + c.erPct.toFixed(2) + '%)',
+      'Net pay ' + s(c.net),
+      'Employer cost ' + s(c.cost),
+      'Checked 4 December 2026 · jwrkh0943-ctrl.github.io/sa-calc/'
+    ];
+    copyText(lines.join('\n'), $('copyGosi'));
+  });
+
+  $('copyZ').addEventListener('click', function(){
+    var waveText = $('bigWave').textContent + ' · ' + $('bigWaveSub').textContent + ' · ' + $('kWaveDate').textContent;
+    copyText('ZATCA Phase 2: ' + waveText + '\nChecked 4 December 2026 · jwrkh0943-ctrl.github.io/sa-calc/', $('copyZ'));
+  });
+
+  function copyText(text, btn){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        var old = btn.textContent; btn.textContent = LANG==='ar' ? 'تم النسخ' : 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1800);
+      });
+    } else window.prompt('Copy', text);
+  }
+
+  window.SACalc = {computeGosi: computeGosi, pickWave: pickWave, WAVES: WAVES, CAP: CAP};
+
+  var q = new URLSearchParams(location.search);
+  var startLang = q.get('lang') === 'ar' ? 'ar' : 'en';
+  ['basic','housing','other','period','nat','track'].forEach(function(k){ if (q.get(k)) $(k).value = q.get(k); });
+  if (startLang === 'ar') applyLang('ar'); else { renderGosi(); renderZatca(); }
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+  data-lang="en"
+  data-report-target="#gosiResult"
+  data-cta-href="https://jwrkh0943-ctrl.github.io/"
+  data-cta-label="More free calculators"
+  data-cta-note="No sign-up, browser-only"></script>
+</body>
+</html>

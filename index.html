@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GOSI 2026 salary calculator &amp; ZATCA Phase 2 wave checker (Saudi Arabia)</title>
 <meta name="description" content="Saudi payroll and e-invoicing in one page: GOSI contributions for Saudi and non-Saudi staff in 2026 (21.5% old track, 23.5% new track from July 2026, SAR 45,000 cap) and a ZATCA Phase 2 integration-wave checker with the 25-wave table and penalty amounts. English and Arabic.">
-<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/sa-calc/">
-<link rel="alternate" hreflang="en" href="https://jwrkh0943-ctrl.github.io/sa-calc/">
-<link rel="alternate" hreflang="ar" href="https://jwrkh0943-ctrl.github.io/sa-calc/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://jwrkh0943-ctrl.github.io/sa-calc/">
+<link rel="canonical" href="https://rulecalc.io/sa-calc/">
+<link rel="alternate" hreflang="en" href="https://rulecalc.io/sa-calc/">
+<link rel="alternate" hreflang="ar" href="https://rulecalc.io/sa-calc/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://rulecalc.io/sa-calc/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-adsense-account" content="ca-pub-2935953160873995">
 <meta name="theme-color" content="#0f5132">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="GOSI &amp; Fatoora Lab">
 <meta property="og:title" content="GOSI 2026 calculator and ZATCA Phase 2 wave checker">
 <meta property="og:description" content="From July 2026 a Saudi employee on the new GOSI track costs 23.5% of contributory wage. Check your payroll and find your e-invoicing integration wave.">
-<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/sa-calc/">
+<meta property="og:url" content="https://rulecalc.io/sa-calc/">
 <meta property="og:locale" content="en_SA">
 <meta property="og:locale:alternate" content="ar_SA">
 <meta name="twitter:card" content="summary">
@@ -58,7 +58,7 @@
   "@context":"https://schema.org",
   "@type":"WebApplication",
   "name":"Saudi GOSI 2026 payroll calculator and ZATCA Phase 2 wave checker",
-  "url":"https://jwrkh0943-ctrl.github.io/sa-calc/",
+  "url":"https://rulecalc.io/sa-calc/",
   "applicationCategory":"BusinessApplication",
   "operatingSystem":"Any browser",
   "inLanguage":["en","ar"],
@@ -73,8 +73,8 @@
   "@context":"https://schema.org",
   "@type":"BreadcrumbList",
   "itemListElement":[
-    {"@type":"ListItem","position":1,"name":"GOSI & Fatoora Lab","item":"https://jwrkh0943-ctrl.github.io/sa-calc/"},
-    {"@type":"ListItem","position":2,"name":"GOSI and ZATCA calculator","item":"https://jwrkh0943-ctrl.github.io/sa-calc/"}
+    {"@type":"ListItem","position":1,"name":"GOSI & Fatoora Lab","item":"https://rulecalc.io/sa-calc/"},
+    {"@type":"ListItem","position":2,"name":"GOSI and ZATCA calculator","item":"https://rulecalc.io/sa-calc/"}
   ]
 }
 </script>
@@ -365,9 +365,9 @@
       <div>
         <h3 data-i18n="footMore">More</h3>
         <ul>
-          <li><a href="https://jwrkh0943-ctrl.github.io/ae-calc/">UAE corporate tax 9% vs SBR</a></li>
-          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/">E-invoicing checkers (EU)</a></li>
-          <li><a href="https://jwrkh0943-ctrl.github.io/">All free tools</a></li>
+          <li><a href="https://rulecalc.io/ae-calc/">UAE corporate tax 9% vs SBR</a></li>
+          <li><a href="https://rulecalc.io/eu-trade-calc/">E-invoicing checkers (EU)</a></li>
+          <li><a href="https://rulecalc.io/">All free tools</a></li>
         </ul>
       </div>
       <div>
@@ -702,14 +702,14 @@
       'Employer ' + s(c.er) + ' (' + c.erPct.toFixed(2) + '%)',
       'Net pay ' + s(c.net),
       'Employer cost ' + s(c.cost),
-      'Checked 4 December 2026 · jwrkh0943-ctrl.github.io/sa-calc/'
+      'Checked 4 December 2026 · rulecalc.io/sa-calc/'
     ];
     copyText(lines.join('\n'), $('copyGosi'));
   });
 
   $('copyZ').addEventListener('click', function(){
     var waveText = $('bigWave').textContent + ' · ' + $('bigWaveSub').textContent + ' · ' + $('kWaveDate').textContent;
-    copyText('ZATCA Phase 2: ' + waveText + '\nChecked 4 December 2026 · jwrkh0943-ctrl.github.io/sa-calc/', $('copyZ'));
+    copyText('ZATCA Phase 2: ' + waveText + '\nChecked 4 December 2026 · rulecalc.io/sa-calc/', $('copyZ'));
   });
 
   function copyText(text, btn){
@@ -729,11 +729,11 @@
   if (startLang === 'ar') applyLang('ar'); else { renderGosi(); renderZatca(); }
 })();
 </script>
-<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
-<script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+<script async src="https://rulecalc.io/ga4.js"></script>
+<script src="https://rulecalc.io/report-share.js"
   data-lang="en"
   data-report-target="#gosiResult"
-  data-cta-href="https://jwrkh0943-ctrl.github.io/"
+  data-cta-href="https://rulecalc.io/"
   data-cta-label="More free calculators"
   data-cta-note="No sign-up, browser-only"></script>
 </body>

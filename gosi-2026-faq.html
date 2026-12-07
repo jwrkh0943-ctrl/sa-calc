@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GOSI and ZATCA: eight questions payroll and finance teams ask first</title>
+<meta name="description" content="Which track a new hire is on, why the rate changes in July, whether bonuses are contributory, how the SAR 45,000 cap works across two employers, and what actually happens if a Phase 2 integration date is missed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5132'/%3E%3Ctext x='32' y='45' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%EF%B7%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{--brand:#0f5132;--brand-dark:#0c4229;--brand-soft:#e7f2eb;--accent:#8a6a13;--accent-soft:#fbf3dd}
+  @media (prefers-color-scheme: dark){:root{--brand:#8fd3ab;--brand-dark:#6fbc8c;--brand-soft:#0f2118;--accent:#e0c274;--accent-soft:#292112}}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+  .badge b{color:var(--brand);font-weight:800}
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .stat-card .t{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .stat-card .v{font-size:24px;font-weight:820;letter-spacing:-.03em;margin-top:4px}
+  .stat-card .n{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .lang{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .lang:hover{border-color:var(--brand);color:var(--brand)}
+  [dir="rtl"] body{font-family:"Segoe UI",Tahoma,-apple-system,"Noto Naskh Arabic",sans-serif}
+  [dir="rtl"] .result-tbl th,[dir="rtl"] .result-tbl td{text-align:right}
+  [dir="rtl"] .result-tbl th.r,[dir="rtl"] .result-tbl td.r{text-align:left}
+  [dir="rtl"] .srctbl th,[dir="rtl"] .srctbl td{text-align:right}
+  [dir="rtl"] .srctbl th.r,[dir="rtl"] .srctbl td.r{text-align:left}
+  [dir="rtl"] .answer{border-left:1px solid var(--line);border-right:4px solid var(--accent)}
+  [dir="rtl"] .nav a{letter-spacing:0}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .wave-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:750;background:var(--brand-soft);color:var(--brand)}
+  .wave-pill.late{background:var(--warn-soft);color:var(--warn)}
+  .check-list{list-style:none;padding:0;margin:10px 0 0}
+  .check-list li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+  .check-list li:last-child{border-bottom:0}
+  #gosiNote,#zNote{display:block}
+  [dir="ltr"] h1 .hl{color:var(--brand)}
+  .check-list .box{width:16px;height:16px;border:1.5px solid var(--line-strong);border-radius:4px;flex:0 0 16px;margin-top:3px}
+</style>
+<style>
+/* guide pages: minimal additions, safe on every subsite */
+.g-hero{padding:34px 0 6px}
+.g-hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;letter-spacing:-.02em;margin:.28em 0 .4em}
+.g-hero .lede{font-size:17px;line-height:1.62;max-width:62ch}
+.g-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.g-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;display:inline-block}
+.g-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.g-nav a{display:inline-block;font-size:13px;font-weight:650;text-decoration:none;border:1px solid rgba(128,128,128,.4);border-radius:999px;padding:7px 13px;color:inherit}
+.g-nav a[aria-current="page"]{background:rgba(128,128,128,.14);font-weight:800}
+.g-sec{padding:26px 0 8px;border-top:1px solid rgba(128,128,128,.22);margin-top:26px}
+.g-sec h2{font-size:clamp(21px,3vw,27px);line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+.g-sec h3{font-size:17.5px;margin:1.5em 0 .4em}
+.g-sec p,.g-sec li{line-height:1.72;font-size:16px}
+.g-sec p{margin:.7em 0}
+.g-prose{max-width:74ch}
+.g-tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.g-tbl th,.g-tbl td{border:1px solid rgba(128,128,128,.32);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
+.g-tbl th{background:rgba(128,128,128,.10);font-weight:750}
+.g-tbl td.r,.g-tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.g-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.g-note{border-left:4px solid currentColor;background:rgba(128,128,128,.07);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0;font-size:15px;line-height:1.65}
+.g-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.g-kv>div{border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:12px 14px}
+.g-kv .t{font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.g-kv .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.g-kv .n{font-size:12.5px;opacity:.8;margin-top:3px;line-height:1.45}
+.g-faq detail,.g-faq details{border-bottom:1px solid rgba(128,128,128,.25);padding:12px 0}
+.g-faq summary{font-weight:700;cursor:pointer;font-size:16px;line-height:1.45}
+.g-faq details p{margin:.55em 0 0;font-size:15.5px;line-height:1.68}
+.g-src{list-style:none;padding:0;margin:12px 0}
+.g-src li{padding:9px 0 9px 0;border-bottom:1px dashed rgba(128,128,128,.3);font-size:14.5px;line-height:1.6}
+.g-src a{word-break:break-word}
+.g-small{font-size:13px;line-height:1.6;opacity:.82}
+.g-cta{display:inline-block;margin:6px 8px 0 0;padding:11px 18px;border-radius:999px;background:currentColor;text-decoration:none;font-weight:750;font-size:15px}
+.g-cta span{color:#fff;mix-blend-mode:normal}
+.g-step{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.g-step>li{position:relative;padding:0 0 14px 42px;counter-increment:s;font-size:15.5px;line-height:1.65}
+.g-step>li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.g-calc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:9px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;margin:14px 0}
+</style>
+</head>
+<body>
+
+<a class="skip" href="./#gosi" data-i18n="skip">Skip to the calculators</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="./"><span class="brand-mark">﷼</span><span class="full">GOSI &amp; Fatoora Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#gosi" data-i18n="navGosi">GOSI</a>
+      <a href="./#zatca" data-i18n="navZatca">ZATCA</a>
+      <a href="./#waves" data-i18n="navWaves">Waves</a>
+      <a href="./#faq" data-i18n="navFaq">FAQ</a>
+      <button class="lang" id="langBtn" type="button">العربية</button>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+<div class="wrap">
+<section class="g-hero">
+  <span class="g-eyebrow"><span class="dot"></span>Saudi Arabia · FAQ · Checked 7 December 2026</span>
+  <h1>Eight questions payroll and finance teams ask first</h1>
+  <p class="lede">GOSI and ZATCA look similar from a distance — both are percentages of something — and both punish the assumption that a previous year's setup still works.</p>
+  <nav class="g-nav" aria-label="Guide pages">
+    <a href="./">Calculator</a>
+    <a href="./gosi-2026-guide.html">GOSI guide</a>
+    <a href="./gosi-2026-examples.html">Worked examples</a>
+    <a href="./gosi-2026-faq.html" aria-current="page">FAQ</a>
+  </nav>
+</section>
+
+<section class="g-sec g-prose g-faq" id="faq">
+  <h2>Frequently asked questions</h2>
+
+  <details open><summary>How do I know which GOSI track a new hire is on?</summary>
+    <p>By their contribution history, not by their hire date with you. Anyone with a contribution period under the civil retirement or social insurance systems before 3 July 2024 stays on the old track: 9.75% employee, 11.75% employer. Anyone first registered on or after that date with no earlier contributions is on the new track, which is 10.75% and 12.75% for the period 1 July 2026 to 30 June 2027. A candidate who worked in the private sector in 2022 and joins you next month is on the old track — and a payroll that assumes new hires are on the new rates will over-deduct.</p>
+  </details>
+
+  <details><summary>Why does the contribution rate change in July rather than January?</summary>
+    <p>Because the phasing was written from the date the law took effect, 3 July 2024, with one step every year after that. The four steps fall on 1 July 2025, 2026, 2027 and 2028, and only the annuities branch moves — by 0.5 percentage points on each side. A calendar-year budget therefore contains two rate periods, and a December-to-January comparison shows no change at all while July does.</p>
+  </details>
+
+  <details><summary>Are bonuses and commissions part of the contributory wage?</summary>
+    <p>Commission and a percentage of sales or profits are, because the law treats them as part of the basic wage — whether or not a fixed salary is also paid. A discretionary bonus is not; it sits outside the base for a worker on a fixed monthly wage, along with transport, overtime, mobile allowance and reimbursements. Where pay is variable under a commission structure, the registered contributory wage has to be reconciled rather than assumed.</p>
+  </details>
+
+  <details><summary>How does the SAR 45,000 ceiling work if someone has two employers?</summary>
+    <p>The ceiling is monthly and aggregate: the sum of contributory wages across all registered employers is limited to SAR 45,000, with each employer's base reduced proportionally. It is not an annual total, it does not accumulate, and unused room in one month is not carried to the next. A person above the ceiling in December does not get a rebate in January, and a bonus month is simply capped.</p>
+  </details>
+
+  <details><summary>What does an employer pay for a non-Saudi employee?</summary>
+    <p>2% of the contributory wage for occupational hazards, entirely employer-borne. Nothing is deducted from the employee. There is no annuities contribution and no SANED contribution, so the expatriate cost model is 2% — not 21.5% and not 23.5%.</p>
+  </details>
+
+  <details><summary>Phase 1 is done. What extra does Phase 2 ask for?</summary>
+    <p>Integration, not formatting. Phase 1 required compliant generation and storage of electronic invoices and notes with the mandatory fields and the QR code. Phase 2 requires the taxpayer's system to connect to the Fatoora platform, exchange invoices in the specified format, clear or report them within the statutory periods, and carry the additional fields — including the UUID. A solution that produces perfect PDFs and no XML does not meet Phase 2.</p>
+  </details>
+
+  <details><summary>My revenue is around SAR 200,000. Am I in wave 25?</summary>
+    <p>If that is your VAT-taxable revenue in any of 2022, 2023, 2024 or 2025 and it exceeded SAR 187,500, yes. One year above the line is enough; the test takes the highest year. Wave 25 requires integration by 1 February 2027. If your highest year across those four is below SAR 187,500, no wave has reached you yet — but ZATCA announces each wave at least six months before its integration date, so the next announcement is the one to watch.</p>
+  </details>
+
+  <details><summary>What happens if we miss the integration date?</summary>
+    <p>The first occurrence produces a warning with a 30-day cure period. From violations that continue or repeat, the scale runs SAR 10,000 on the second occurrence and then SAR 15,000, 20,000, 30,000 and 40,000, capped at SAR 50,000 from the sixth. Separate, lower scales apply to other breaches: not sharing invoices with the authority, not issuing invoices within the statutory periods, missing the QR code, and failing to retain records — most capped at SAR 40,000. Repetition after more than twelve months restarts at a warning.</p>
+  </details>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Numbers, then the notification</h2>
+  <p>The <a href="./">calculator</a> handles the GOSI split for both tracks and the wave lookup for revenue history. The <a href="./gosi-2026-guide.html">guide</a> carries the statutory detail and the official sources, and the <a href="./gosi-2026-examples.html">worked examples</a> show five payrolls and one revenue history end to end.</p>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I know which GOSI track a new hire is on?","acceptedAnswer":{"@type":"Answer","text":"By their contribution history, not by their hire date with you. Anyone with a contribution period under the civil retirement or social insurance systems before 3 July 2024 stays on the old track: 9.75% employee, 11.75% employer. Anyone first registered on or after that date with no earlier contributions is on the new track, which is 10.75% and 12.75% for the period 1 July 2026 to 30 June 2027. A candidate who worked in the private sector in 2022 and joins you next month is on the old track — and a payroll that assumes new hires are on the new rates will over-deduct."}},
+    {"@type":"Question","name":"Why does the contribution rate change in July rather than January?","acceptedAnswer":{"@type":"Answer","text":"Because the phasing was written from the date the law took effect, 3 July 2024, with one step every year after that. The four steps fall on 1 July 2025, 2026, 2027 and 2028, and only the annuities branch moves — by 0.5 percentage points on each side. A calendar-year budget therefore contains two rate periods, and a December-to-January comparison shows no change at all while July does."}},
+    {"@type":"Question","name":"Are bonuses and commissions part of the contributory wage?","acceptedAnswer":{"@type":"Answer","text":"Commission and a percentage of sales or profits are, because the law treats them as part of the basic wage — whether or not a fixed salary is also paid. A discretionary bonus is not; it sits outside the base for a worker on a fixed monthly wage, along with transport, overtime, mobile allowance and reimbursements. Where pay is variable under a commission structure, the registered contributory wage has to be reconciled rather than assumed."}},
+    {"@type":"Question","name":"How does the SAR 45,000 ceiling work if someone has two employers?","acceptedAnswer":{"@type":"Answer","text":"The ceiling is monthly and aggregate: the sum of contributory wages across all registered employers is limited to SAR 45,000, with each employer's base reduced proportionally. It is not an annual total, it does not accumulate, and unused room in one month is not carried to the next. A person above the ceiling in December does not get a rebate in January, and a bonus month is simply capped."}},
+    {"@type":"Question","name":"What does an employer pay for a non-Saudi employee?","acceptedAnswer":{"@type":"Answer","text":"2% of the contributory wage for occupational hazards, entirely employer-borne. Nothing is deducted from the employee. There is no annuities contribution and no SANED contribution, so the expatriate cost model is 2% — not 21.5% and not 23.5%."}},
+    {"@type":"Question","name":"Phase 1 is done. What extra does Phase 2 ask for?","acceptedAnswer":{"@type":"Answer","text":"Integration, not formatting. Phase 1 required compliant generation and storage of electronic invoices and notes with the mandatory fields and the QR code. Phase 2 requires the taxpayer's system to connect to the Fatoora platform, exchange invoices in the specified format, clear or report them within the statutory periods, and carry the additional fields — including the UUID. A solution that produces perfect PDFs and no XML does not meet Phase 2."}},
+    {"@type":"Question","name":"My revenue is around SAR 200,000. Am I in wave 25?","acceptedAnswer":{"@type":"Answer","text":"If that is your VAT-taxable revenue in any of 2022, 2023, 2024 or 2025 and it exceeded SAR 187,500, yes. One year above the line is enough; the test takes the highest year. Wave 25 requires integration by 1 February 2027. If your highest year across those four is below SAR 187,500, no wave has reached you yet — but ZATCA announces each wave at least six months before its integration date, so the next announcement is the one to watch."}},
+    {"@type":"Question","name":"What happens if we miss the integration date?","acceptedAnswer":{"@type":"Answer","text":"The first occurrence produces a warning with a 30-day cure period. From violations that continue or repeat, the scale runs SAR 10,000 on the second occurrence and then SAR 15,000, 20,000, 30,000 and 40,000, capped at SAR 50,000 from the sixth. Separate, lower scales apply to other breaches: not sharing invoices with the authority, not issuing invoices within the statutory periods, missing the QR code, and failing to retain records — most capped at SAR 40,000. Repetition after more than twelve months restarts at a warning."}}
+  ]
+}
+</script>
+</div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark">﷼</span><span class="full">GOSI &amp; Fatoora Lab</span></a>
+        <p class="foot-note" data-i18n="footNote">Free payroll and e-invoicing calculators for Saudi businesses. Everything runs in your browser.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footMore">More</h3>
+        <ul>
+          <li><a href="https://rulecalc.io/ae-calc/">UAE corporate tax 9% vs SBR</a></li>
+          <li><a href="https://rulecalc.io/eu-trade-calc/">E-invoicing checkers (EU)</a></li>
+          <li><a href="https://rulecalc.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footInfo">Info</h3>
+        <ul><li><a href="privacy.html" data-i18n="footPrivacy">Privacy</a></li><li><a href="#sources" data-i18n="footSources">Sources</a></li></ul>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="footCopy">© 2026 GOSI &amp; Fatoora Lab · checked 4 December 2026 · not affiliated with GOSI or ZATCA.</p>
+  </div>
+  <nav class="rc-legal" data-rc-legal="1" aria-label="Site information" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">About</a> &middot; <a href="https://rulecalc.io/en/terms.html">Terms</a> &middot; <a href="https://rulecalc.io/en/contact.html">Contact</a></nav>
+<p class="rc-shop" style="margin:16px 0 0;font:inherit;line-height:1.6;opacity:.9"><a href="https://7118239603124.gumroad.com/" target="_blank" rel="sponsored noopener" style="color:inherit">Kits &amp; printable books in our shop</a><span style="opacity:.7"> · Gumroad</span></p>
+</footer>
+</body>
+</html>

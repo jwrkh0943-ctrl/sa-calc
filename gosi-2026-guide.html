@@ -85,6 +85,22 @@
 .g-calc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:9px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;margin:14px 0}
 </style>
 <script async src="https://rulecalc.io/ga4.js"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I know which GOSI track a new hire is on?","acceptedAnswer":{"@type":"Answer","text":"By their contribution history, not by their hire date with you. Anyone with a contribution period under the civil retirement or social insurance systems before 3 July 2024 stays on the old track: 9.75% employee, 11.75% employer. Anyone first registered on or after that date with no earlier contributions is on the new track, which is 10.75% and 12.75% for the period 1 July 2026 to 30 June 2027. A candidate who worked in the private sector in 2022 and joins you next month is on the old track — and a payroll that assumes new hires are on the new rates will over-deduct."}},
+    {"@type":"Question","name":"Why does the contribution rate change in July rather than January?","acceptedAnswer":{"@type":"Answer","text":"Because the phasing was written from the date the law took effect, 3 July 2024, with one step every year after that. The four steps fall on 1 July 2025, 2026, 2027 and 2028, and only the annuities branch moves — by 0.5 percentage points on each side. A calendar-year budget therefore contains two rate periods, and a December-to-January comparison shows no change at all while July does."}},
+    {"@type":"Question","name":"Are bonuses and commissions part of the contributory wage?","acceptedAnswer":{"@type":"Answer","text":"Commission and a percentage of sales or profits are, because the law treats them as part of the basic wage — whether or not a fixed salary is also paid. A discretionary bonus is not; it sits outside the base for a worker on a fixed monthly wage, along with transport, overtime, mobile allowance and reimbursements. Where pay is variable under a commission structure, the registered contributory wage has to be reconciled rather than assumed."}},
+    {"@type":"Question","name":"How does the SAR 45,000 ceiling work if someone has two employers?","acceptedAnswer":{"@type":"Answer","text":"The ceiling is monthly and aggregate: the sum of contributory wages across all registered employers is limited to SAR 45,000, with each employer's base reduced proportionally. It is not an annual total, it does not accumulate, and unused room in one month is not carried to the next. A person above the ceiling in December does not get a rebate in January, and a bonus month is simply capped."}},
+    {"@type":"Question","name":"What does an employer pay for a non-Saudi employee?","acceptedAnswer":{"@type":"Answer","text":"2% of the contributory wage for occupational hazards, entirely employer-borne. Nothing is deducted from the employee. There is no annuities contribution and no SANED contribution, so the expatriate cost model is 2% — not 21.5% and not 23.5%."}},
+    {"@type":"Question","name":"Phase 1 is done. What extra does Phase 2 ask for?","acceptedAnswer":{"@type":"Answer","text":"Integration, not formatting. Phase 1 required compliant generation and storage of electronic invoices and notes with the mandatory fields and the QR code. Phase 2 requires the taxpayer's system to connect to the Fatoora platform, exchange invoices in the specified format, clear or report them within the statutory periods, and carry the additional fields — including the UUID. A solution that produces perfect PDFs and no XML does not meet Phase 2."}},
+    {"@type":"Question","name":"My revenue is around SAR 200,000. Am I in wave 25?","acceptedAnswer":{"@type":"Answer","text":"If that is your VAT-taxable revenue in any of 2022, 2023, 2024 or 2025 and it exceeded SAR 187,500, yes. One year above the line is enough; the test takes the highest year. Wave 25 requires integration by 1 February 2027. If your highest year across those four is below SAR 187,500, no wave has reached you yet — but ZATCA announces each wave at least six months before its integration date, so the next announcement is the one to watch."}},
+    {"@type":"Question","name":"What happens if we miss the integration date?","acceptedAnswer":{"@type":"Answer","text":"The first occurrence produces a warning with a 30-day cure period. From violations that continue or repeat, the scale runs SAR 10,000 on the second occurrence and then SAR 15,000, 20,000, 30,000 and 40,000, capped at SAR 50,000 from the sixth. Separate, lower scales apply to other breaches: not sharing invoices with the authority, not issuing invoices within the statutory periods, missing the QR code, and failing to retain records — most capped at SAR 40,000. Repetition after more than twelve months restarts at a warning."}}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -113,8 +129,6 @@
   <nav class="g-nav" aria-label="Guide pages">
     <a href="./">Calculator</a>
     <a href="./gosi-2026-guide.html" aria-current="page">GOSI guide</a>
-    <a href="./gosi-2026-examples.html">Worked examples</a>
-    <a href="./gosi-2026-faq.html">FAQ</a>
   </nav>
 </section>
 
@@ -166,7 +180,7 @@
 <section class="g-sec g-prose" id="payroll">
   <h2>The payroll arithmetic, in one line each</h2>
   <p>Employee deduction = contributory wage × (annuity rate + 0.75%). Employer contribution = contributory wage × (annuity rate + 0.75% + 2%). For a Saudi employee on the new track with SAR 15,000 of contributory wage in December 2026, that is SAR 1,612.50 from the employee and SAR 1,912.50 from the employer — SAR 3,525 in total, or 23.5% of the base.</p>
-  <p>The <a href="./">calculator</a> does this for both tracks, applies the SAR 45,000 cap and shows the employee deduction, the employer cost and the total as separate lines, which is what a payroll journal needs. The <a href="./gosi-2026-examples.html">worked examples</a> run four cases including the cap and a non-Saudi employee.</p>
+  <p>The <a href="./">calculator</a> does this for both tracks, applies the SAR 45,000 cap and shows the employee deduction, the employer cost and the total as separate lines, which is what a payroll journal needs. Therun four cases including the cap and a non-Saudi employee.</p>
 </section>
 
 <section class="g-sec g-prose" id="zatca">
@@ -187,7 +201,133 @@
     <li>Retention rules honoured: no deletion or amendment after issuance.</li>
     <li>A named owner for authority notifications and a 30-day correction plan.</li>
   </ol>
-  <p>If your VAT revenue is anywhere near SAR 187,500, the practical step now is to check which of 2022–2025 was your highest year and whether you have received a ZATCA notification. The <a href="./">wave checker</a> maps your revenue to the wave table; the <a href="./gosi-2026-faq.html">FAQ</a> covers the questions payroll and finance teams ask first.</p>
+  <p>If your VAT revenue is anywhere near SAR 187,500, the practical step now is to check which of 2022–2025 was your highest year and whether you have received a ZATCA notification. The <a href="./">wave checker</a> maps your revenue to the wave table; thecovers the questions payroll and finance teams ask first.</p>
+</section>
+
+
+<!-- Stage2 merge: sa-calc/gosi-2026-examples.html -->
+<div id="examples">
+<section class="g-sec g-prose">
+  <h2>Case 1 — Saudi, new track, SAR 15,000 contributory wage</h2>
+  <p>Basic SAR 12,000 plus housing SAR 3,000. The employee was first registered on or after 3 July 2024 and has no earlier contribution period.</p>
+  <ol class="g-step">
+    <li><b>Contributory wage.</b> 12,000 + 3,000 = <b>SAR 15,000</b>, below the ceiling.</li>
+    <li><b>Employee.</b> 15,000 × (10.00% annuities + 0.75% SANED) = 15,000 × 10.75% = <b>SAR 1,612.50</b>.</li>
+    <li><b>Employer.</b> 15,000 × (10.00% + 0.75% + 2.00% hazards) = 15,000 × 12.75% = <b>SAR 1,912.50</b>.</li>
+    <li><b>Total.</b> <b>SAR 3,525.00</b>, exactly 23.5% of the base. Employer cost including salary: SAR 16,912.50.</li>
+  </ol>
+  <p>This is the rate for a payroll month between July 2026 and June 2027. The same employee cost 22.5% a year earlier and will cost 24.5% from July 2027 — a 1.0 percentage point rise on the total in twelve months, split evenly between employer and employee.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 2 — Saudi, old track, SAR 24,000 contributory wage</h2>
+  <p>Basic SAR 20,000 plus housing SAR 4,000. The employee had a contribution period before 3 July 2024, so the phased increase does not apply — even if they changed employer after that date.</p>
+  <ol class="g-step">
+    <li><b>Contributory wage.</b> 20,000 + 4,000 = <b>SAR 24,000</b>.</li>
+    <li><b>Employee.</b> 24,000 × 9.75% = <b>SAR 2,340.00</b>.</li>
+    <li><b>Employer.</b> 24,000 × 11.75% = <b>SAR 2,820.00</b>.</li>
+    <li><b>Total.</b> <b>SAR 5,160.00</b> — 21.5%, the same as in 2023.</li>
+  </ol>
+  <p>Put Cases 1 and 2 side by side and the reason two employees with similar pay have different deductions is visible: SAR 24,000 on the old track costs SAR 5,160, while the same SAR 24,000 on the new track would cost SAR 5,640. The difference is the annuities branch, 9% against 10%.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 3 — Non-Saudi, SAR 37,000 contributory wage</h2>
+  <p>Basic SAR 30,000 plus housing SAR 7,000.</p>
+  <ol class="g-step">
+    <li><b>Employee deduction.</b> <b>SAR 0</b> — an expatriate is enrolled only in occupational hazards.</li>
+    <li><b>Employer.</b> 37,000 × 2% = <b>SAR 740.00</b>.</li>
+    <li><b>Total.</b> <b>SAR 740.00</b>, or 2% of the base.</li>
+  </ol>
+  <p>For a mixed workforce the useful ratio is this one: four Saudi employees on the new track at SAR 15,000 cost SAR 14,100 in contributions, while four expatriates on SAR 15,000 cost SAR 1,200. Any budget built on a blended percentage will be wrong in whichever direction the headcount moves.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 4 — The ceiling: basic SAR 40,000 plus housing SAR 10,000</h2>
+  <p>Basic plus housing is SAR 50,000, but only SAR 45,000 is contributory.</p>
+  <ol class="g-step">
+    <li><b>Contributory wage.</b> min(50,000, 45,000) = <b>SAR 45,000</b>.</li>
+    <li><b>Employee, new track.</b> 45,000 × 10.75% = <b>SAR 4,837.50</b>.</li>
+    <li><b>Employer.</b> 45,000 × 12.75% = <b>SAR 5,737.50</b>.</li>
+    <li><b>Total.</b> <b>SAR 10,575.00</b>. The SAR 5,000 above the ceiling costs nothing in GOSI.</li>
+  </ol>
+  <div class="g-note"><b>The ceiling resets every month.</b> It is not an annual allowance of SAR 540,000. A bonus month is capped in that month and the unused room in other months is not carried anywhere. Where one person works for two registered employers, the SAR 45,000 applies to the sum of their contributory wages and each employer's base is reduced proportionally — a case most payroll systems handle badly.</div>
+</section>
+<section class="g-sec g-prose">
+  <h2>Case 5 — Transport is paid but not charged</h2>
+  <p>Basic SAR 8,000, housing SAR 2,000, transport SAR 1,000. Total package SAR 11,000.</p>
+  <ol class="g-step">
+    <li><b>Contributory wage.</b> 8,000 + 2,000 = <b>SAR 10,000</b>. The transport allowance is outside the base for a worker on a fixed monthly wage.</li>
+    <li><b>Employee, new track.</b> 10,000 × 10.75% = <b>SAR 1,075.00</b>.</li>
+    <li><b>Employer.</b> 10,000 × 12.75% = <b>SAR 1,275.00</b>.</li>
+    <li><b>Total.</b> <b>SAR 2,350.00</b> — 23.5% of SAR 10,000, not of SAR 11,000.</li>
+  </ol>
+  <p>Commission and a percentage of sales behave the opposite way: they are part of the basic wage for GOSI purposes. A sales role paid on commission needs the registered wage checked rather than assumed, because the base moves month to month.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>The five cases in one table</h2>
+  <div class="g-tbl-wrap"><table class="g-tbl">
+    <thead><tr><th>Case</th><th class="r">Contributory wage</th><th class="r">Employee</th><th class="r">Employer</th><th class="r">Total</th><th class="r">Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Saudi, new track</td><td class="r">15,000</td><td class="r">1,612.50</td><td class="r">1,912.50</td><td class="r">3,525.00</td><td class="r">23.5%</td></tr>
+      <tr><td>Saudi, old track</td><td class="r">24,000</td><td class="r">2,340.00</td><td class="r">2,820.00</td><td class="r">5,160.00</td><td class="r">21.5%</td></tr>
+      <tr><td>Non-Saudi</td><td class="r">37,000</td><td class="r">0.00</td><td class="r">740.00</td><td class="r">740.00</td><td class="r">2.0%</td></tr>
+      <tr><td>Saudi, new track, at the cap</td><td class="r">45,000</td><td class="r">4,837.50</td><td class="r">5,737.50</td><td class="r">10,575.00</td><td class="r">23.5%</td></tr>
+      <tr><td>Saudi, new track, with transport</td><td class="r">10,000</td><td class="r">1,075.00</td><td class="r">1,275.00</td><td class="r">2,350.00</td><td class="r">23.5%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="g-small">All amounts in Saudi riyals per month, rate period 1 July 2026 – 30 June 2027. Rounded to two decimals.</p>
+</section>
+<section class="g-sec g-prose">
+  <h2>One revenue history, mapped to the wave table</h2>
+  <p>A company registered for VAT reports the following taxable revenue: 2022 — SAR 150,000; 2023 — SAR 210,000; 2024 — SAR 90,000; 2025 — SAR 400,000. Which wave is it in?</p>
+  <ol class="g-step">
+    <li><b>Which years does the wave test?</b> Wave 22 tests 2022–2024, waves 23 and 24 test 2022–2024, and wave 25 tests 2022, 2023, 2024 <b>or</b> 2025.</li>
+    <li><b>Highest qualifying year.</b> 2025 at SAR 400,000 is above the wave 25 threshold of SAR 187,500. So is 2023 at SAR 210,000.</li>
+    <li><b>Highest threshold cleared.</b> Wave 24 tests only 2022–2024, where the highest year is 2023 at SAR 210,000 — below its SAR 375,000 threshold, so wave 24 does not apply. Wave 25 tests 2022–2025, where 2025 at SAR 400,000 clears SAR 187,500. That is <b>wave 25</b>.</li>
+    <li><b>Deadline.</b> Integration with the Fatoora platform by <b>1 February 2027</b>. ZATCA notifies the taxpayer; the obligation does not wait for the notification to be read.</li>
+  </ol>
+  <p>Now change one number: if 2025 had been SAR 120,000, the highest year would be 2023 at SAR 210,000 and the answer would still be wave 25, because 2023 is a test year for wave 25. If 2023 had been SAR 100,000 as well, the highest year would be 2022 at SAR 150,000 — and the company would be in <i>no</i> wave yet, because 150,000 is below the SAR 187,500 line. The wave table is a search over the highest year, and a business that grew quickly in 2025 is exactly who wave 25 was designed to catch.</p>
+  <p>Run your own figures in the <a href="./">calculator</a>, and read the <a href="#faq">FAQ</a> for the tracking-question on which years count as zero versus blank.</p>
+</section>
+</div>
+
+<!-- Stage2 merge: sa-calc/gosi-2026-faq.html -->
+<section class="g-sec g-prose g-faq" id="faq">
+  <h2>Frequently asked questions</h2>
+
+  <details open><summary>How do I know which GOSI track a new hire is on?</summary>
+    <p>By their contribution history, not by their hire date with you. Anyone with a contribution period under the civil retirement or social insurance systems before 3 July 2024 stays on the old track: 9.75% employee, 11.75% employer. Anyone first registered on or after that date with no earlier contributions is on the new track, which is 10.75% and 12.75% for the period 1 July 2026 to 30 June 2027. A candidate who worked in the private sector in 2022 and joins you next month is on the old track — and a payroll that assumes new hires are on the new rates will over-deduct.</p>
+  </details>
+
+  <details><summary>Why does the contribution rate change in July rather than January?</summary>
+    <p>Because the phasing was written from the date the law took effect, 3 July 2024, with one step every year after that. The four steps fall on 1 July 2025, 2026, 2027 and 2028, and only the annuities branch moves — by 0.5 percentage points on each side. A calendar-year budget therefore contains two rate periods, and a December-to-January comparison shows no change at all while July does.</p>
+  </details>
+
+  <details><summary>Are bonuses and commissions part of the contributory wage?</summary>
+    <p>Commission and a percentage of sales or profits are, because the law treats them as part of the basic wage — whether or not a fixed salary is also paid. A discretionary bonus is not; it sits outside the base for a worker on a fixed monthly wage, along with transport, overtime, mobile allowance and reimbursements. Where pay is variable under a commission structure, the registered contributory wage has to be reconciled rather than assumed.</p>
+  </details>
+
+  <details><summary>How does the SAR 45,000 ceiling work if someone has two employers?</summary>
+    <p>The ceiling is monthly and aggregate: the sum of contributory wages across all registered employers is limited to SAR 45,000, with each employer's base reduced proportionally. It is not an annual total, it does not accumulate, and unused room in one month is not carried to the next. A person above the ceiling in December does not get a rebate in January, and a bonus month is simply capped.</p>
+  </details>
+
+  <details><summary>What does an employer pay for a non-Saudi employee?</summary>
+    <p>2% of the contributory wage for occupational hazards, entirely employer-borne. Nothing is deducted from the employee. There is no annuities contribution and no SANED contribution, so the expatriate cost model is 2% — not 21.5% and not 23.5%.</p>
+  </details>
+
+  <details><summary>Phase 1 is done. What extra does Phase 2 ask for?</summary>
+    <p>Integration, not formatting. Phase 1 required compliant generation and storage of electronic invoices and notes with the mandatory fields and the QR code. Phase 2 requires the taxpayer's system to connect to the Fatoora platform, exchange invoices in the specified format, clear or report them within the statutory periods, and carry the additional fields — including the UUID. A solution that produces perfect PDFs and no XML does not meet Phase 2.</p>
+  </details>
+
+  <details><summary>My revenue is around SAR 200,000. Am I in wave 25?</summary>
+    <p>If that is your VAT-taxable revenue in any of 2022, 2023, 2024 or 2025 and it exceeded SAR 187,500, yes. One year above the line is enough; the test takes the highest year. Wave 25 requires integration by 1 February 2027. If your highest year across those four is below SAR 187,500, no wave has reached you yet — but ZATCA announces each wave at least six months before its integration date, so the next announcement is the one to watch.</p>
+  </details>
+
+  <details><summary>What happens if we miss the integration date?</summary>
+    <p>The first occurrence produces a warning with a 30-day cure period. From violations that continue or repeat, the scale runs SAR 10,000 on the second occurrence and then SAR 15,000, 20,000, 30,000 and 40,000, capped at SAR 50,000 from the sixth. Separate, lower scales apply to other breaches: not sharing invoices with the authority, not issuing invoices within the statutory periods, missing the QR code, and failing to retain records — most capped at SAR 40,000. Repetition after more than twelve months restarts at a warning.</p>
+  </details>
+</section>
+<section class="g-sec g-prose">
+  <h2>Numbers, then the notification</h2>
+  <p>The <a href="./">calculator</a> handles the GOSI split for both tracks and the wave lookup for revenue history. The <a href="./gosi-2026-guide.html">guide</a> carries the statutory detail and the official sources, and the <a href="#examples">worked examples</a> show five payrolls and one revenue history end to end.</p>
 </section>
 
 <section class="g-sec g-prose" id="sources">

@@ -6,20 +6,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://rulecalc.io/sa-calc/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://rulecalc.io/sa-calc/?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rulecalc.io/sa-calc/"/>
-  </url>
-  <url>
-    <loc>https://rulecalc.io/sa-calc/gosi-2026-examples.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rulecalc.io/sa-calc/gosi-2026-faq.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rulecalc.io/sa-calc/gosi-2026-guide.html</loc>

@@ -544,7 +544,7 @@
   }
 
   function currentLang(){
-    return new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en';
+    return (new URLSearchParams(location.search).get('lang') === 'ar' || /(^|[#&])lang=ar\b/.test(location.hash || '')) ? 'ar' : 'en';
   }
 
   function renderGosi(){
@@ -689,8 +689,9 @@
   $('langBtn').addEventListener('click', function(){
     var next = LANG === 'ar' ? 'en' : 'ar';
     var url = new URL(location.href);
-    if (next === 'ar') url.searchParams.set('lang', 'ar'); else url.searchParams.delete('lang');
-    history.replaceState(null, '', url.toString());
+    url.searchParams.delete('lang');
+    url.hash = next === 'ar' ? 'lang=ar' : '';
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
     applyLang(next);
   });
 
@@ -728,7 +729,7 @@
   window.SACalc = {computeGosi: computeGosi, pickWave: pickWave, WAVES: WAVES, CAP: CAP};
 
   var q = new URLSearchParams(location.search);
-  var startLang = q.get('lang') === 'ar' ? 'ar' : 'en';
+  var startLang = (q.get('lang') === 'ar' || /(^|[#&])lang=ar\b/.test(location.hash || '')) ? 'ar' : 'en';
   ['basic','housing','other','period','nat','track'].forEach(function(k){ if (q.get(k)) $(k).value = q.get(k); });
   if (startLang === 'ar') applyLang('ar'); else { renderGosi(); renderZatca(); }
 })();
